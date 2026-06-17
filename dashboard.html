@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Employee Management</h1>
+        <p>Manage employees, add records, and search quickly.</p>
+        <p class="dashboard-user">Logged in as: <strong id="dashboardUser"></strong></p>
+      </div>
+      <button id="logoutBtn" class="secondary-btn">Logout</button>
+    </header>
+
+    <section class="controls">
+      <div class="search-box">
+        <label for="searchInput">Search employee</label>
+        <input type="search" id="searchInput" placeholder="Search by name or ID" />
+      </div>
+      <button id="toggleAddFormBtn" class="primary-btn">Add Employee</button>
+    </section>
+
+    <section class="add-form hidden" id="addEmployeeForm">
+      <h2>Add New Employee</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="empName">Name</label>
+          <input type="text" id="empName" placeholder="Employee name" />
+        </div>
+        <div class="form-group">
+          <label for="empId">Employee ID</label>
+          <input type="text" id="empId" placeholder="Employee ID" />
+        </div>
+        <div class="form-group">
+          <label for="empSalary">Salary</label>
+          <input type="number" id="empSalary" placeholder="Salary" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="empEmail">Email</label>
+          <input type="email" id="empEmail" placeholder="Email address" />
+        </div>
+        <div class="form-group">
+          <label for="empPhone">Phone</label>
+          <input type="tel" id="empPhone" placeholder="Phone number" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="addBtn" class="primary-btn">Save Employee</button>
+        <button id="cancelAddBtn" class="secondary-btn">Cancel</button>
+      </div>
+      <p id="formMessage" class="form-message"></p>
+    </section>
+
+    <section class="table-section">
+      <h2>Employee Details</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Employee ID</th>
+              <th>Salary</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
+      <p id="noEmployeesMessage" class="empty-message">No employees yet. Add one to get started.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
